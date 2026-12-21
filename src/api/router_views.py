@@ -31,26 +31,42 @@ def _contexto_base(request: Request) -> dict:
 
 @router.get("/")
 def tela_inicio(request: Request):
-    return templates.TemplateResponse("index.html", _contexto_base(request))
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context=_contexto_base(request),
+    )
 
 
 @router.get("/formulario-web")
 def tela_formulario_web(request: Request, conn: Connection = Depends(get_connection)):
     contexto = _contexto_base(request)
     contexto["categorias"] = listar_categorias(conn)
-    return templates.TemplateResponse("formulario_web.html", contexto)
+    return templates.TemplateResponse(
+        request=request,
+        name="formulario_web.html",
+        context=contexto,
+    )
 
 
 @router.get("/pinpad")
 def tela_pinpad(request: Request, conn: Connection = Depends(get_connection)):
     contexto = _contexto_base(request)
     contexto["categorias"] = listar_categorias(conn)
-    return templates.TemplateResponse("pinpad.html", contexto)
+    return templates.TemplateResponse(
+        request=request,
+        name="pinpad.html",
+        context=contexto,
+    )
 
 
 @router.get("/totem")
 def tela_totem(request: Request):
-    return templates.TemplateResponse("totem.html", _contexto_base(request))
+    return templates.TemplateResponse(
+        request=request,
+        name="totem.html",
+        context=_contexto_base(request),
+    )
 
 
 @router.get("/telemarketing-simulador")
@@ -58,4 +74,8 @@ def tela_telemarketing_simulador(request: Request, conn: Connection = Depends(ge
     contexto = _contexto_base(request)
     contexto["categorias"] = listar_categorias(conn)
     contexto["clientes"] = listar_clientes(conn)
-    return templates.TemplateResponse("telemarketing_simulador.html", contexto)
+    return templates.TemplateResponse(
+        request=request,
+        name="telemarketing_simulador.html",
+        context=contexto,
+    )
